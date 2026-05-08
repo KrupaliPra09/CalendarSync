@@ -36,6 +36,16 @@
 	</dict>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string></string>
+	<key>NSCalendarsUsageDescription</key>
+	<string>Calendar Sync needs access to your calendar to display, create, and update events.</string>
+	<key>NSCalendarsFullAccessUsageDescription</key>
+	<string>Calendar Sync needs full access to your calendar to read existing events and save new ones.</string>
+	<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+	<string>Calendar Sync needs to add events to your calendar.</string>
+	<key>NSContactsUsageDescription</key>
+	<string>Calendar Sync optionally uses contacts to suggest event invitees.</string>
+	<key>NSRemindersUsageDescription</key>
+	<string>Calendar Sync uses reminders to alert you before an event starts.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIRequiredDeviceCapabilities</key>
