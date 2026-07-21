@@ -15,7 +15,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: SALON_COLORS.border,
     overflow: 'hidden',
-  },
+  }, 
 });
 
 export default SettingsCard;
