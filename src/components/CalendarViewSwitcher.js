@@ -1,58 +1,84 @@
 /**
- * Segmented control for switching between Month / Week / Day views.
+ * CalendarViewSwitcher — 2x2 "Day / 3 Day / Week / Month" button grid,
+ * matching designs/cal-setting.png. Controls CalendarSettingsScreen's
+ * `viewMode` state: pass `value` + `onChange` to drive which of
+ * MonthCalendarView / DayCalendarView / a placeholder renders below it.
+ *
+ * (This supersedes an earlier single-row pill version of the same idea —
+ * consolidated into one component so there's only one Day/3 Day/Week/Month
+ * selector in the app.)
  */
-import React from 'react';
+import React, { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
-import COLORS from '../constants/colors';
+import CalendarIcon from './CalendarIcon';
+import SALON_COLORS from '../constants/salonTheme';
+import FONTS from '../constants/fonts';
+import { CALENDAR_VIEW_OPTIONS } from '../constants/calendarSettings';
 
-export const VIEW_MODES = ['Day', 'Week', 'Month', 'Year'];
+const CalendarViewSwitcher = ({ value, onChange = () => {} }) => {
+  const [internalValue, setInternalValue] = useState('month');
+  const selected = value !== undefined ? value : internalValue;
 
-const CalendarViewSwitcher = ({ value, onChange }) => (
-  <View style={styles.wrapper}>
-    {VIEW_MODES.map((mode) => {
-      const active = value === mode;
-      return (
-        <TouchableOpacity
-          key={mode}
-          activeOpacity={0.7}
-          onPress={() => onChange(mode)}
-          style={[styles.tab, active && styles.activeTab]}
-        >
-          <Text style={[styles.label, active && styles.activeLabel]}>
-            {mode}
-          </Text>
-        </TouchableOpacity>
-      );
-    })}
-  </View>
-);
+  const handlePress = key => {
+    if (key === selected) return;
+    if (value === undefined) {
+      setInternalValue(key);
+    }
+    onChange(key);
+  };
+
+  return (
+    <View style={styles.grid}>
+      {CALENDAR_VIEW_OPTIONS.map(option => {
+        const isActive = option.key === selected;
+        return (
+          <TouchableOpacity
+            key={option.key}
+            style={[styles.button, isActive && styles.buttonActive]}
+            onPress={() => handlePress(option.key)}
+            activeOpacity={0.75}
+          >
+            <CalendarIcon size={16} color={isActive ? SALON_COLORS.settingsAccent : SALON_COLORS.textPrimary} />
+            <Text style={[styles.label, isActive && styles.labelActive]} numberOfLines={1}>
+              {option.label}
+            </Text>
+          </TouchableOpacity>
+        );
+      })}
+    </View>
+  );
+};
 
 const styles = StyleSheet.create({
-  wrapper: {
+  grid: {
     flexDirection: 'row',
-    backgroundColor: '#F0F3F9',
-    borderRadius: 25,
-    padding: 4,
-    marginHorizontal: 16,
-    marginVertical: 12,
+    flexWrap: 'wrap',
+    justifyContent: 'space-between',
   },
-  tab: {
-    flex: 1,
-    paddingVertical: 10,
+  button: {
+    width: '48.5%',
+    height: 48,
+    marginBottom: 12,
+    flexDirection: 'row',
     alignItems: 'center',
-    borderRadius: 20,
+    justifyContent: 'center',
+    borderRadius: 14,
+    borderWidth: 1.5,
+    borderColor: SALON_COLORS.border,
+    backgroundColor: SALON_COLORS.background,
   },
-  activeTab: {
-    backgroundColor: '#C2E7FF',
+  buttonActive: {
+    borderColor: SALON_COLORS.settingsAccent,
+    backgroundColor: SALON_COLORS.settingsAccentSoft,
   },
   label: {
-    fontSize: 14,
-    fontWeight: '500',
-    color: '#444746',
+    marginLeft: 8,
+    fontSize: 15,
+    fontFamily: FONTS.semiBold,
+    color: SALON_COLORS.textPrimary,
   },
-  activeLabel: {
-    color: '#001D35',
-    fontWeight: '700',
+  labelActive: {
+    color: SALON_COLORS.settingsAccent,
   },
 });
 
